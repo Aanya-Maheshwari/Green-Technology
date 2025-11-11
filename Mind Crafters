@@ -1,0 +1,182 @@
+/*
+AGROWATCH - React + Tailwind Frontend Starter Repo
+
+Instructions:
+1. Download this folder and navigate inside.
+2. Run: npm install
+3. Run: npm run dev to start local server
+4. Folder ready for GitHub push.
+*/
+
+// package.json
+{
+  "name": "agrowatch",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.14.1",
+    "lucide-react": "^0.269.0",
+    "tailwindcss": "^3.3.3",
+    "shadcn-ui": "latest"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "postcss": "^8.4.27",
+    "autoprefixer": "^10.4.14"
+  }
+}
+
+// tailwind.config.js
+module.exports = {
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+// src/index.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// src/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+);
+
+// src/App.jsx
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import Dashboard from './pages/Dashboard';
+import About from './pages/About';
+import Login from './pages/Login';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+
+export default function App() {
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      <div className="flex-grow">
+        <Routes>
+          <Route path='/' element={<Home />} />
+          <Route path='/dashboard' element={<Dashboard />} />
+          <Route path='/about' element={<About />} />
+          <Route path='/login' element={<Login />} />
+        </Routes>
+      </div>
+      <Footer />
+    </div>
+  );
+}
+
+// src/components/Navbar.jsx
+import React from 'react';
+import { Link } from 'react-router-dom';
+export default function Navbar() {
+  return (
+    <nav className="bg-green-600 text-white p-4 flex justify-between items-center">
+      <div className="font-bold text-xl">AGROWATCH</div>
+      <div className="space-x-4">
+        <Link to='/'>Home</Link>
+        <Link to='/dashboard'>Dashboard</Link>
+        <Link to='/about'>About</Link>
+        <Link to='/login'>Login</Link>
+      </div>
+    </nav>
+  );
+}
+
+// src/components/Footer.jsx
+import React from 'react';
+export default function Footer() {
+  return (
+    <footer className="bg-green-700 text-white p-4 text-center">
+      &copy; 2025 AGROWATCH. All Rights Reserved.
+    </footer>
+  );
+}
+
+// src/pages/Home.jsx
+import React from 'react';
+export default function Home() {
+  return (
+    <div className="p-8 text-center">
+      <h1 className="text-4xl font-bold mb-4">Welcome to AGROWATCH</h1>
+      <p className="text-lg">Monitor agriculture trends and insights easily.</p>
+    </div>
+  );
+}
+
+// src/pages/Dashboard.jsx
+import React from 'react';
+export default function Dashboard() {
+  return (
+    <div className="p-8">
+      <h1 className="text-3xl font-bold mb-4">Dashboard</h1>
+      <p>Data visualization and agriculture stats will appear here.</p>
+    </div>
+  );
+}
+
+// src/pages/About.jsx
+import React from 'react';
+export default function About() {
+  return (
+    <div className="p-8">
+      <h1 className="text-3xl font-bold mb-4">About AGROWATCH</h1>
+      <p>AGROWATCH is designed to help farmers and stakeholders monitor agricultural trends efficiently.</p>
+    </div>
+  );
+}
+
+// src/pages/Login.jsx
+import React from 'react';
+export default function Login() {
+  return (
+    <div className="p-8 max-w-sm mx-auto">
+      <h1 className="text-3xl font-bold mb-4 text-center">Login</h1>
+      <form className="flex flex-col space-y-4">
+        <input type="text" placeholder="Username" className="p-2 border rounded" />
+        <input type="password" placeholder="Password" className="p-2 border rounded" />
+        <button type="submit" className="bg-green-600 text-white p-2 rounded">Login</button>
+      </form>
+    </div>
+  );
+}
+
+// README.md
+# AGROWATCH
+
+AGROWATCH is a responsive frontend application built using React and Tailwind CSS. It provides a platform to monitor agriculture trends and insights.
+
+## Features
+- Home, Dashboard, About, and Login pages
+- Responsive Navbar and Footer
+- Modern UI design
+
+## Installation
+```bash
+npm install
+npm run dev
+```
+
+## Deployment
+- Ready to deploy on Vercel, Netlify, or GitHub Pages
